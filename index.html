@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SnapLink</title><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head><body>
+<header><b><img src="assets/logo.svg" alt="">SnapLink</b><span id="status" role="status">Connecting…</span></header>
+<p id="notice" role="alert" hidden></p>
+
+<main id="pc" hidden>
+ <aside>
+  <section><h2>Pair your phone</h2><div id="qr"></div><output id="code"></output><p id="countdown"></p>
+   <p>Scan with your phone camera, or open this site on the phone and type the code.</p>
+   <button id="newQr">Refresh QR code</button> <button id="newSession">New session</button></section>
+  <section><h2>Save to</h2><p id="folder">No folder selected</p>
+   <button id="pick" class="primary">Select destination folder</button> <button id="allow" hidden>Re-allow folder</button>
+   <p id="counts"></p></section>
+ </aside>
+ <section><h2>Photos</h2><p id="empty">Photos you send from the phone appear here.</p><div id="gallery"></div></section>
+</main>
+
+<main id="join" hidden><section><h2>Enter pairing code</h2>
+ <input id="codeInput" maxlength="9" autocapitalize="characters" autocomplete="off" aria-label="Pairing code">
+ <button id="joinBtn" class="primary">Connect to PC</button></section></main>
+
+<main id="phone" hidden>
+ <div id="view"><video id="video" autoplay playsinline muted></video><img id="preview" alt="Captured photo" hidden></div>
+ <ul id="queue"></ul>
+ <nav><button id="shutter" aria-label="Take photo"></button><button id="retake" hidden>Retake</button>
+  <button id="send" class="primary" hidden>Send</button><button id="restart" hidden>Start camera</button></nav>
+</main>
+<dialog id="full"><img alt="Full size photo"><form method="dialog"><button>Close</button></form></dialog>
+<script type="module" src="js/app.js"></script>
+</body></html>
